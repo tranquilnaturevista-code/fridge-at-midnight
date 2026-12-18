@@ -20,9 +20,18 @@ LINE = (
 )
 
 
+def validate_line(line):
+    """Gate guard: the bounty accepts one non-empty line of 1-280 chars."""
+    if not line.strip():
+        raise ValueError("entry line must not be empty or whitespace-only")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line, without line breaks")
+    if not 1 <= len(line) <= 280:
+        raise ValueError(f"entry must be 1-280 characters, got {len(line)}")
+
+
 def main():
-    # Gate guard: the bounty accepts one sentence of 1-280 characters.
-    assert 1 <= len(LINE) <= 280 and "\n" not in LINE and LINE.strip()
+    validate_line(LINE)
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
